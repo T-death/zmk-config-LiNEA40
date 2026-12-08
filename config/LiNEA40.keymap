@@ -62,7 +62,7 @@
         layers = <SCROLL>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
             <&zip_xy_to_scroll_mapper>,
             <&zip_wheel_scaler 1 5>;
 
@@ -95,7 +95,7 @@
         };
 
         to_blender {
-            bindings = <&to 7>;
+            bindings = <&to 4>;
             key-positions = <38 39 40>;
         };
 
@@ -115,7 +115,7 @@
         };
 
         to_japanese_mark {
-            bindings = <&to 12>;
+            bindings = <&to 7>;
             key-positions = <40 39>;
         };
     };
@@ -151,24 +151,15 @@
         default_layer {
             bindings = <
 &kp Q             &kp W         &kp E     &kp R   &kp T                                    &kp Y      &kp U  &kp I                &kp O              &kp P
-&mt LCTRL A       &kp S         &kp D     &kp F   &kp G                                    &kp H      &kp J  &lt 5 K              &kp L              &mt RCTRL MINUS
+&mt LCTRL A       &kp S         &kp D     &kp F   &kp G                                    &kp H      &kp J  &lt 2 K              &kp L              &mt RCTRL MINUS
 &mt LEFT_SHIFT Z  &kp X         &kp C     &kp V   &kp B                                    &kp N      &kp M  &mt RIGHT_GUI COMMA  &mt RIGHT_ALT DOT  &mt RIGHT_SHIFT SLASH
-&kp SPACE         &kp LEFT_ALT  &kp LCMD  &trans  &lt 5 LANG2  &lt 8 SPACE    &lt 2 LANG1  &kp ENTER         &kp RCMD             &kp RIGHT_ALT      &kp BACKSPACE
+&kp SPACE         &kp LEFT_ALT  &kp LCMD  &trans  &lt 2 LANG2  &lt 3 SPACE    &lt 1 LANG1  &kp ENTER         &kp RCMD             &kp RIGHT_ALT      &kp BACKSPACE
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_DOWN SCRL_UP>;
         };
 
-        MOUSE {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans          &trans  &trans  &trans
-            >;
-        };
-
-        MARK {
+        mark {
             bindings = <
 &kp ESCAPE      &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp DOLLAR      &kp PERCENT                           &kp AMPERSAND   &kp HASH          &kp DOUBLE_QUOTES  &kp SEMICOLON         &br
 &kp TAB         &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp ASTERISK    &kp PLUS                              &kp KP_EQUAL    &kp LS(QUESTION)  &kp SINGLE_QUOTE   &kp COLON             &kp CARET
@@ -179,35 +170,86 @@
             sensor-bindings = <&re_kp C_VOLUME_DOWN C_VOLUME_UP>;
         };
 
-        CURSOR {
+        scroll {
             bindings = <
-&kp NUMBER_0  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp COLON                             &kp K_MUTE    &trans  &trans  &trans  &trans
-&kp LCTRL     &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp COMMA                             &kp C_VOL_UP  &trans  &trans  &trans  &trans
-&kp LSHIFT    &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp PERIOD                            &kp C_VOL_DN  &trans  &trans  &trans  &trans
-&mo 6         &kp LEFT_ALT  &kp LCMD      &trans        &kp SPACE   &kp UNDERSCORE    &trans  &trans                &trans  &trans  &trans
+&kp NUMBER_0      &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp COLON                             &kp K_MUTE    &trans          &trans  &trans           &trans
+&kp LEFT_CONTROL  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp COMMA                             &kp C_VOL_UP  &trans          &trans  &trans           &trans
+&kp LEFT_SHIFT    &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp PERIOD                            &kp C_VOL_DN  &kp LEFT_ARROW  &trans  &kp RIGHT_ARROW  &trans
+&mo 10            &kp LEFT_ALT  &kp LCMD      &trans        &kp SPACE   &kp UNDERSCORE    &trans  &trans                        &trans  &trans           &trans
+            >;
+
+            sensor-bindings = <&mouse_scrl SCRL_LEFT SCRL_RIGHT>;
+        };
+
+        gui_4mac {
+            bindings = <
+&trans                &trans          &trans            &trans           &trans                          &kp F7         &kp F12         &kp C_PLAY_PAUSE  &trans           &trans
+&trans                &mt LCTRL HOME  &kp LG(PLUS)      &kp LC(TAB)      &kp LG(C)                       &mkp MB5       &mkp LCLK       &kp UP_ARROW      &mkp RCLK        &kp RG(RA(UP_ARROW))
+&trans                &kp END         &kp LG(KP_MINUS)  &kp LC(LS(TAB))  &kp LG(V)                       &mkp MB4       &kp LEFT_ARROW  &kp DOWN_ARROW    &kp RIGHT_ARROW  &kp RA(RG(DOWN_ARROW))
+&kp LS(LG(NUMBER_5))  &trans          &trans            &trans           &trans     &trans    &kp LG(T)  &kp RS(RG(C))                  &trans            &trans           &kp RS(RG(RC(N4)))
             >;
         };
 
-        FUNCTION {
+        blender_alpha {
             bindings = <
-&kp F1  &kp F2  &kp F3  &kp F4   &kp F5                     &trans      &trans  &kp LA(PRINTSCREEN)  &trans  &kp LC(LA(DELETE))
-&kp F6  &kp F7  &kp F8  &kp F9   &kp F10                    &trans      &trans  &kp LS(LG(S))        &trans  &kp LC(LS(ESCAPE))
-&trans  &trans  &trans  &kp F11  &kp F12                    &kp C_MUTE  &trans  &trans               &trans  &kp LC(LA(INS))
-&trans  &trans  &trans  &trans   &trans   &trans    &trans  &trans              &trans               &trans  &trans
+&kp Q             &kp W         &kp E     &kp R             &kp T                                    &kp Y      &kp U  &kp I                &kp O              &kp P
+&mt LCTRL A       &kp S         &kp D     &mt LCTRL F       &kp G                                    &kp H      &kp J  &lt 2 K              &kp L              &mt RCTRL MINUS
+&mt LEFT_SHIFT Z  &kp X         &kp C     &mt LEFT_SHIFT V  &kp B                                    &kp N      &kp M  &mt RIGHT_GUI COMMA  &mt RIGHT_ALT DOT  &mt RIGHT_SHIFT SLASH
+&kp TAB           &kp LEFT_ALT  &kp LCMD  &trans            &lt 6 LANG2  &lt 5 SPACE    &lt 1 LANG1  &kp ENTER         &kp RCMD             &kp RIGHT_ALT      &kp BACKSPACE
+            >;
+
+            sensor-bindings = <&mouse_scrl SCRL_UP SCRL_DOWN>;
+        };
+
+        blender_tenkey {
+            bindings = <
+&kp KP_NUMBER_0  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp COLON                             &kp K_MUTE    &trans  &trans  &trans  &trans
+&kp LCTRL        &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp COMMA                             &kp C_VOL_UP  &trans  &trans  &trans  &trans
+&kp LSHIFT       &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_DOT                            &kp C_VOL_DN  &trans  &trans  &trans  &trans
+&mo 10           &kp LEFT_ALT     &kp LCMD         &trans           &kp SPACE   &kp UNDERSCORE    &trans  &trans                &trans  &trans  &trans
+            >;
+        };
+
+        blender_num {
+            bindings = <
+&kp NUMBER_0      &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp COLON                             &kp K_MUTE    &trans  &trans  &trans  &trans
+&kp LEFT_CONTROL  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp COMMA                             &kp C_VOL_UP  &trans  &trans  &trans  &trans
+&kp LEFT_SHIFT    &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp PERIOD                            &kp C_VOL_DN  &trans  &trans  &trans  &trans
+&mo 10            &kp LEFT_ALT  &kp LCMD      &trans        &kp SPACE   &kp UNDERSCORE    &trans  &trans                &trans  &trans  &trans
+            >;
+
+            sensor-bindings = <&mouse_scrl SCRL_LEFT SCRL_RIGHT>;
+        };
+
+        japanese_alpha {
+            bindings = <
+&kp Q             &kp W         &kp E      &kp R   &kp T                                    &kp Y      &kp U  &kp I                &kp O              &kp P
+&kp A             &kp S         &kp D      &kp F   &kp G                                    &kp H      &kp J  &lt 2 K              &kp L              &kp MINUS
+&mt LEFT_SHIFT Z  &kp X         &kp C      &kp V   &kp B                                    &kp N      &kp M  &mt RIGHT_GUI COMMA  &mt RIGHT_ALT DOT  &mt RIGHT_SHIFT SLASH
+&kp SPACE         &kp LEFT_ALT  &kp LCTRL  &trans  &lt 2 LANG2  &lt 9 SPACE    &lt 8 LANG1  &kp ENTER         &kp RCTRL            &kp RIGHT_ALT      &kp BACKSPACE
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_DOWN SCRL_UP>;
         };
 
-        SCROLL {
+        japanese_mark {
             bindings = <
-&kp NUMBER_0      &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp COLON                             &kp K_MUTE    &trans          &trans  &trans           &trans
-&kp LEFT_CONTROL  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp COMMA                             &kp C_VOL_UP  &trans          &trans  &trans           &trans
-&kp LEFT_SHIFT    &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp PERIOD                            &kp C_VOL_DN  &kp LEFT_ARROW  &trans  &kp RIGHT_ARROW  &trans
-&mo 6             &kp LEFT_ALT  &kp LCMD      &trans        &kp SPACE   &kp UNDERSCORE    &trans  &trans                        &trans  &trans           &trans
+&kp ESCAPE      &kp LS(RIGHT_BRACKET)  &kp LS(NON_US_HASH)  &kp DOLLAR        &kp PERCENT                                      &kp LS(N6)    &kp HASH          &kp LS(NUMBER_2)   &kp SEMICOLON         &br
+&kp TAB         &kp RIGHT_BRACKET      &kp NON_US_HASH      &kp LS(N8)        &kp PLUS                                         &kp KP_EQUAL  &kp LS(QUESTION)  &kp LS(NUMBER_7)   &kp SINGLE_QUOTE      &kp EQUAL
+&kp LEFT_SHIFT  &kp LS(NUMBER_8)       &kp LS(NUMBER_9)     &kp LEFT_BRACKET  &kp KP_SUBTRACT                                  &kp LS(INT1)  &kp EXCL          &kp LS(LESS_THAN)  &kp LS(GREATER_THAN)  &kp LS(SLASH)
+&kp LS(EQUAL)   &kp LEFT_ALT           &kp LCMD             &kp LEFT_SHIFT    &kp SPACE        &kp LS(LEFT_BRACKET)    &trans  &trans                          &trans             &trans                &kp LS(INT3)
             >;
 
-            sensor-bindings = <&mouse_scrl SCRL_LEFT SCRL_RIGHT>;
+            sensor-bindings = <&re_kp C_VOLUME_DOWN C_VOLUME_UP>;
+        };
+
+        gui_4win {
+            bindings = <
+&trans                &trans          &trans            &trans           &trans                          &kp F7         &kp F12         &kp C_PLAY_PAUSE  &trans           &trans
+&trans                &mt LCTRL HOME  &kp LC(PLUS)      &kp LC(TAB)      &kp LC(C)                       &mkp MB5       &mkp LCLK       &kp UP_ARROW      &mkp RCLK        &kp RG(RA(UP_ARROW))
+&trans                &kp END         &kp LC(KP_MINUS)  &kp LC(LS(TAB))  &kp RC(V)                       &mkp MB4       &kp LEFT_ARROW  &kp DOWN_ARROW    &kp RIGHT_ARROW  &kp RA(RG(DOWN_ARROW))
+&kp LS(LG(NUMBER_5))  &trans          &trans            &trans           &trans     &trans    &kp LG(T)  &kp RS(RG(C))                  &trans            &trans           &kp RS(RG(RC(N4)))
+            >;
         };
 
         WIRELESS {
@@ -220,68 +262,5 @@
 
             sensor-bindings = <&inc_dec_kp RIGHT_ARROW LEFT_ARROW>;
         };
-
-        blender_alpha {
-            bindings = <
-&kp Q             &kp W         &kp E     &kp R             &kp T                                      &kp Y      &kp U  &kp I                &kp O              &kp P
-&mt LCTRL A       &kp S         &kp D     &mt LCTRL F       &kp G                                      &kp H      &kp J  &lt 5 K              &kp L              &mt RCTRL MINUS
-&mt LEFT_SHIFT Z  &kp X         &kp C     &mt LEFT_SHIFT V  &kp B                                      &kp N      &kp M  &mt RIGHT_GUI COMMA  &mt RIGHT_ALT DOT  &mt RIGHT_SHIFT SLASH
-&kp TAB           &kp LEFT_ALT  &kp LCMD  &trans            &lt 10 LANG2  &lt 9 SPACE    &lt 11 LANG1  &kp ENTER         &kp RCMD             &kp RIGHT_ALT      &kp BACKSPACE
-            >;
-
-            sensor-bindings = <&mouse_scrl SCRL_UP SCRL_DOWN>;
-        };
-
-        gui {
-            bindings = <
-&trans                &trans          &trans            &trans           &trans                            &kp F7         &kp F12         &kp C_PLAY_PAUSE  &trans           &trans
-&trans                &mt LCTRL HOME  &kp LG(PLUS)      &kp LC(TAB)      &kp K_COPY                        &mkp MB5       &mkp LCLK       &kp UP_ARROW      &mkp RCLK        &kp RG(RA(UP_ARROW))
-&trans                &kp END         &kp LG(KP_MINUS)  &kp LC(LS(TAB))  &kp K_PASTE                       &mkp MB4       &kp LEFT_ARROW  &kp DOWN_ARROW    &kp RIGHT_ARROW  &kp RA(RG(DOWN_ARROW))
-&kp LS(LG(NUMBER_5))  &trans          &trans            &trans           &trans       &trans    &kp LG(T)  &kp RS(RG(C))                  &trans            &trans           &kp RS(RG(RC(N4)))
-            >;
-        };
-
-        blender_tenkey {
-            bindings = <
-&kp KP_NUMBER_0  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp COLON                             &kp K_MUTE    &trans  &trans  &trans  &trans
-&kp LCTRL        &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp COMMA                             &kp C_VOL_UP  &trans  &trans  &trans  &trans
-&kp LSHIFT       &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_DOT                            &kp C_VOL_DN  &trans  &trans  &trans  &trans
-&mo 6            &kp LEFT_ALT     &kp LCMD         &trans           &kp SPACE   &kp UNDERSCORE    &trans  &trans                &trans  &trans  &trans
-            >;
-        };
-
-        blender_num {
-            bindings = <
-&kp NUMBER_0      &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp COLON                             &kp K_MUTE    &trans  &trans  &trans  &trans
-&kp LEFT_CONTROL  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp COMMA                             &kp C_VOL_UP  &trans  &trans  &trans  &trans
-&kp LEFT_SHIFT    &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp PERIOD                            &kp C_VOL_DN  &trans  &trans  &trans  &trans
-&mo 6             &kp LEFT_ALT  &kp LCMD      &trans        &kp SPACE   &kp UNDERSCORE    &trans  &trans                &trans  &trans  &trans
-            >;
-
-            sensor-bindings = <&mouse_scrl SCRL_LEFT SCRL_RIGHT>;
-        };
-
-        blender_mark {
-            bindings = <
-&kp ESCAPE      &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp DOLLAR      &kp PERCENT                           &kp AMPERSAND   &kp HASH          &kp DOUBLE_QUOTES  &kp SEMICOLON         &br
-&kp TAB         &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp ASTERISK    &kp PLUS                              &kp KP_EQUAL    &kp LS(QUESTION)  &kp SINGLE_QUOTE   &kp COLON             &kp CARET
-&kp LEFT_SHIFT  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp AT_SIGN     &kp KP_SUBTRACT                       &kp UNDERSCORE  &kp EXCL          &kp LS(LESS_THAN)  &kp LS(GREATER_THAN)  &kp LS(SLASH)
-&kp TILDE       &kp LEFT_ALT          &kp LCMD               &kp LEFT_SHIFT  &kp SPACE        &kp GRAVE    &trans  &trans                            &trans             &trans                &kp LS(BACKSLASH)
-            >;
-
-            sensor-bindings = <&re_kp C_VOLUME_DOWN C_VOLUME_UP>;
-        };
-
-        japanese_mark {
-            bindings = <
-&kp ESCAPE      &kp LS(RIGHT_BRACKET)  &kp LS(NON_US_HASH)    &kp DOLLAR      &kp PERCENT                           &kp LS(N6)      &kp HASH          &kp LS(NUMBER_2)   &kp SEMICOLON         &br
-&kp TAB         &kp RIGHT_BRACKET      &kp NON_US_HASH        &kp LS(N8)      &kp PLUS                              &kp KP_EQUAL    &kp LS(QUESTION)  &kp LS(NUMBER_7)   &kp SINGLE_QUOTE      &kp EQUAL
-&kp LEFT_SHIFT  &kp LS(NUMBER_8)       &kp LS(NUMBER_9)       &kp LEFT_BRACKET &kp KP_SUBTRACT                      &kp LS(INT1)    &kp EXCL          &kp LS(LESS_THAN)  &kp LS(GREATER_THAN)  &kp LS(SLASH)
-&kp LS(EQUAL)   &kp LEFT_ALT           &kp LCMD               &kp LEFT_SHIFT  &kp SPACE        &kp LS(LEFT_BRACKET) &trans  &trans                            &trans             &trans                &kp LS(INT3)
-            >;
-
-            sensor-bindings = <&re_kp C_VOLUME_DOWN C_VOLUME_UP>;
-        };
-
     };
 };

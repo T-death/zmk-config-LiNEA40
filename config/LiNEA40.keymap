@@ -272,7 +272,7 @@
             sensor-bindings = <&re_kp C_VOLUME_DOWN C_VOLUME_UP>;
         };
 
-        MARK {
+        japanese_mark {
             bindings = <
 &kp ESCAPE      &kp LS(RIGHT_BRACKET)  &kp LS(NON_US_HASH)    &kp DOLLAR      &kp PERCENT                           &kp LS(N6)      &kp HASH          &kp LS(NUMBER_2)   &kp SEMICOLON         &br
 &kp TAB         &kp RIGHT_BRACKET      &kp NON_US_HASH        &kp LS(N8)      &kp PLUS                              &kp KP_EQUAL    &kp LS(QUESTION)  &kp LS(NUMBER_7)   &kp SINGLE_QUOTE      &kp EQUAL

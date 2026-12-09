@@ -60,9 +60,10 @@
         layers = <SCROLL>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転
+            //スクロール方向を逆転,
             <&zip_xy_to_scroll_mapper>,
-            <&zip_wheel_scaler 1 15>; //スクロールを1/15倍速にする
+            <&zip_wheel_scaler 1 15>;
+ //スクロールを1/15倍速にする
     };
 };
 
@@ -181,7 +182,7 @@
             bindings = <
 &trans                &trans          &trans            &trans           &trans                          &kp F7         &kp F12         &kp C_PLAY_PAUSE  &trans           &trans
 &trans                &mt LCTRL HOME  &kp LG(PLUS)      &kp LC(TAB)      &kp LG(C)                       &mkp MB5       &mkp LCLK       &kp UP_ARROW      &mkp RCLK        &kp RG(RA(UP_ARROW))
-&trans                &kp END         &kp LG(KP_MINUS)  &kp LC(LS(TAB))  &kp LG(V)                       &mkp MB4       &kp LEFT_ARROW  &kp DOWN_ARROW    &kp RIGHT_ARROW  &kp RA(RG(DOWN_ARROW))
+&kp LEFT_SHIFT        &kp END         &kp LG(KP_MINUS)  &kp LC(LS(TAB))  &kp LG(V)                       &mkp MB4       &kp LEFT_ARROW  &kp DOWN_ARROW    &kp RIGHT_ARROW  &kp RA(RG(DOWN_ARROW))
 &kp LS(LG(NUMBER_5))  &trans          &trans            &trans           &trans     &trans    &kp LG(T)  &kp RS(RG(C))                  &trans            &trans           &kp RS(RG(RC(N4)))
             >;
         };
@@ -230,10 +231,10 @@
 
         japanese_mark {
             bindings = <
-&kp ESCAPE      &kp LS(RIGHT_BRACKET)  &kp LS(NON_US_HASH)  &kp DOLLAR        &kp PERCENT                                      &kp LS(N6)    &kp HASH          &kp LS(NUMBER_2)   &kp SEMICOLON         &br
-&kp TAB         &kp RIGHT_BRACKET      &kp NON_US_HASH      &kp LS(N8)        &kp PLUS                                         &kp KP_EQUAL  &kp LS(QUESTION)  &kp LS(NUMBER_7)   &kp SINGLE_QUOTE      &kp EQUAL
-&kp LEFT_SHIFT  &kp LS(NUMBER_8)       &kp LS(NUMBER_9)     &kp LEFT_BRACKET  &kp KP_SUBTRACT                                  &kp LS(INT1)  &kp EXCL          &kp LS(LESS_THAN)  &kp LS(GREATER_THAN)  &kp LS(SLASH)
-&kp LS(EQUAL)   &kp LEFT_ALT           &kp LCMD             &kp LEFT_SHIFT    &kp SPACE        &kp LS(LEFT_BRACKET)    &trans  &trans                          &trans             &trans                &kp LS(INT3)
+&kp ESCAPE      &kp LS(RIGHT_BRACKET)  &kp LS(NON_US_HASH)  &kp DOLLAR            &kp PERCENT                                        &kp LS(N6)     &kp HASH          &kp LS(NUMBER_2)   &kp SEMICOLON         &br
+&kp TAB         &kp RIGHT_BRACKET      &kp NON_US_HASH      &kp LS(SINGLE_QUOTE)  &kp LS(SEMICOLON)                                  &kp RS(MINUS)  &kp LS(QUESTION)  &kp LS(NUMBER_7)   &kp SINGLE_QUOTE      &kp EQUAL
+&kp LEFT_SHIFT  &kp LS(NUMBER_8)       &kp LS(NUMBER_9)     &kp LEFT_BRACKET      &kp MINUS                                          &kp LS(INT1)   &kp EXCL          &kp LS(LESS_THAN)  &kp LS(GREATER_THAN)  &kp SLASH
+&kp LS(EQUAL)   &kp LEFT_ALT           &kp LCMD             &kp LEFT_SHIFT        &kp SPACE          &kp LS(LEFT_BRACKET)    &trans  &trans                           &trans             &trans                &kp INTERNATIONAL_3
             >;
 
             sensor-bindings = <&re_kp C_VOLUME_DOWN C_VOLUME_UP>;
@@ -243,7 +244,7 @@
             bindings = <
 &trans                &trans          &trans            &trans           &trans                          &kp F7         &kp F12         &kp C_PLAY_PAUSE  &trans           &trans
 &trans                &mt LCTRL HOME  &kp LC(PLUS)      &kp LC(TAB)      &kp LC(C)                       &mkp MB5       &mkp LCLK       &kp UP_ARROW      &mkp RCLK        &kp RG(RA(UP_ARROW))
-&trans                &kp END         &kp LC(KP_MINUS)  &kp LC(LS(TAB))  &kp RC(V)                       &mkp MB4       &kp LEFT_ARROW  &kp DOWN_ARROW    &kp RIGHT_ARROW  &kp RA(RG(DOWN_ARROW))
+&kp LEFT_SHIFT        &kp END         &kp LC(KP_MINUS)  &kp LC(LS(TAB))  &kp RC(V)                       &mkp MB4       &kp LEFT_ARROW  &kp DOWN_ARROW    &kp RIGHT_ARROW  &kp RA(RG(DOWN_ARROW))
 &kp LS(LG(NUMBER_5))  &trans          &trans            &trans           &trans     &trans    &kp LG(T)  &kp RS(RG(C))                  &trans            &trans           &kp RS(RG(RC(N4)))
             >;
         };

@@ -60,10 +60,11 @@
         layers = <SCROLL>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転,
+            //スクロール方向を逆転,,
             <&zip_xy_to_scroll_mapper>,
             <&zip_wheel_scaler 1 15>;
- //スクロールを1/15倍速にする
+
+        //スクロールを1/15倍速にする
     };
 };
 
@@ -112,7 +113,7 @@
         };
 
         to_japanese_mark {
-            bindings = <&to 7>;
+            bindings = <&to 6>;
             key-positions = <40 39>;
         };
     };
@@ -172,7 +173,7 @@
 &kp NUMBER_0      &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp COLON                             &kp K_MUTE    &trans          &trans  &trans           &trans
 &kp LEFT_CONTROL  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp COMMA                             &kp C_VOL_UP  &trans          &trans  &trans           &trans
 &kp LEFT_SHIFT    &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp PERIOD                            &kp C_VOL_DN  &kp LEFT_ARROW  &trans  &kp RIGHT_ARROW  &trans
-&mo 10            &kp LEFT_ALT  &kp LCMD      &trans        &kp SPACE   &kp UNDERSCORE    &trans  &trans                        &trans  &trans           &trans
+&mo 9             &kp LEFT_ALT  &kp LCMD      &trans        &kp SPACE   &kp UNDERSCORE    &trans  &trans                        &trans  &trans           &trans
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_LEFT SCRL_RIGHT>;
@@ -192,7 +193,7 @@
 &kp Q             &kp W         &kp E     &kp R             &kp T                                    &kp Y      &kp U  &kp I                &kp O              &kp P
 &mt LCTRL A       &kp S         &kp D     &mt LCTRL F       &kp G                                    &kp H      &kp J  &lt 2 K              &kp L              &mt RCTRL MINUS
 &mt LEFT_SHIFT Z  &kp X         &kp C     &mt LEFT_SHIFT V  &kp B                                    &kp N      &kp M  &mt RIGHT_GUI COMMA  &mt RIGHT_ALT DOT  &mt RIGHT_SHIFT SLASH
-&kp TAB           &kp LEFT_ALT  &kp LCMD  &trans            &lt 6 LANG2  &lt 5 SPACE    &lt 1 LANG1  &kp ENTER         &kp RCMD             &kp RIGHT_ALT      &kp BACKSPACE
+&kp TAB           &kp LEFT_ALT  &kp LCMD  &trans            &lt 2 LANG2  &lt 5 SPACE    &lt 1 LANG1  &kp ENTER         &kp RCMD             &kp RIGHT_ALT      &kp BACKSPACE
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_UP SCRL_DOWN>;
@@ -203,19 +204,8 @@
 &kp KP_NUMBER_0  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp COLON                             &kp K_MUTE    &trans  &trans  &trans  &trans
 &kp LCTRL        &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp COMMA                             &kp C_VOL_UP  &trans  &trans  &trans  &trans
 &kp LSHIFT       &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_DOT                            &kp C_VOL_DN  &trans  &trans  &trans  &trans
-&mo 10           &kp LEFT_ALT     &kp LCMD         &trans           &kp SPACE   &kp UNDERSCORE    &trans  &trans                &trans  &trans  &trans
+&mo 9            &kp LEFT_ALT     &kp LCMD         &trans           &kp SPACE   &kp UNDERSCORE    &trans  &trans                &trans  &trans  &trans
             >;
-        };
-
-        blender_num {
-            bindings = <
-&kp NUMBER_0      &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp COLON                             &kp K_MUTE    &trans  &trans  &trans  &trans
-&kp LEFT_CONTROL  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp COMMA                             &kp C_VOL_UP  &trans  &trans  &trans  &trans
-&kp LEFT_SHIFT    &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp PERIOD                            &kp C_VOL_DN  &trans  &trans  &trans  &trans
-&mo 10            &kp LEFT_ALT  &kp LCMD      &trans        &kp SPACE   &kp UNDERSCORE    &trans  &trans                &trans  &trans  &trans
-            >;
-
-            sensor-bindings = <&mouse_scrl SCRL_LEFT SCRL_RIGHT>;
         };
 
         japanese_alpha {
@@ -223,7 +213,7 @@
 &kp Q             &kp W         &kp E      &kp R   &kp T                                    &kp Y      &kp U  &kp I                &kp O              &kp P
 &kp A             &kp S         &kp D      &kp F   &kp G                                    &kp H      &kp J  &lt 2 K              &kp L              &kp MINUS
 &mt LEFT_SHIFT Z  &kp X         &kp C      &kp V   &kp B                                    &kp N      &kp M  &mt RIGHT_GUI COMMA  &mt RIGHT_ALT DOT  &mt RIGHT_SHIFT SLASH
-&kp SPACE         &kp LEFT_ALT  &kp LCTRL  &trans  &lt 2 LANG2  &lt 9 SPACE    &lt 8 LANG1  &kp ENTER         &kp RCTRL            &kp RIGHT_ALT      &kp BACKSPACE
+&kp SPACE         &kp LEFT_ALT  &kp LCTRL  &trans  &lt 2 LANG2  &lt 8 SPACE    &lt 7 LANG1  &kp ENTER         &kp RCTRL            &kp RIGHT_ALT      &kp BACKSPACE
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_DOWN SCRL_UP>;
